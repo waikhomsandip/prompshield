@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: promptshield-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PROMPTSHIELD_ALLOWED_ORIGIN
+        sync: false
+      - key: PROMPTSHIELD_LLM_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PROMPTSHIELD_LLM_MODEL
+        value: gpt-4o-mini

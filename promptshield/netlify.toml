@@ -1,0 +1,21 @@
+[build]
+  publish = "frontend"
+
+# Proxy API requests to your Render backend service.
+# Replace "https://promptshield-backend.onrender.com" with your exact Render URL if different.
+[[redirects]]
+  from = "/health"
+  to = "https://promptshield-backend.onrender.com/health"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/v1/*"
+  to = "https://promptshield-backend.onrender.com/v1/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
